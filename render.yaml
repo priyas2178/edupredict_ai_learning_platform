@@ -1,0 +1,50 @@
+services:
+  - type: web
+    name: spprs-ml
+    runtime: python
+    rootDir: ml
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: ML_INTERNAL_API_KEY
+        generateValue: true
+      - key: ML_MODELS_DIR
+        value: ./models
+      - key: ML_DATA_DIR
+        value: ./data
+
+  - type: web
+    name: spprs-api
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ALLOW_IN_MEMORY_FALLBACK
+        value: "false"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false
+      - key: CLIENT_ORIGIN
+        value: https://edupredict-ai-learning-platform.vercel.app
+      - key: ML_SERVICE_URL
+        fromService:
+          type: web
+          name: spprs-ml
+          property: hostport
+      - key: ML_INTERNAL_API_KEY
+        fromService:
+          type: web
+          name: spprs-ml
+          envVarKey: ML_INTERNAL_API_KEY

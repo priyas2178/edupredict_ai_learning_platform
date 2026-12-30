@@ -3,6 +3,9 @@ const dotenv = require('dotenv');
 
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
+const rawMlUrl = (process.env.ML_SERVICE_URL || 'http://127.0.0.1:8000').trim().replace(/\/+$/, '');
+const mlServiceUrl = /^https?:\/\//i.test(rawMlUrl) ? rawMlUrl : `http://${rawMlUrl}`;
+
 const env = {
   port: Number(process.env.PORT || 5000),
   nodeEnv: process.env.NODE_ENV || 'development',
@@ -17,7 +20,7 @@ const env = {
   jwtAccessExpires: process.env.JWT_ACCESS_EXPIRES || '15m',
   jwtRefreshExpires: process.env.JWT_REFRESH_EXPIRES || '7d',
   clientOrigin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
-  mlServiceUrl: (process.env.ML_SERVICE_URL || 'http://127.0.0.1:8000').replace(/\/+$/, ''),
+  mlServiceUrl,
   mlInternalApiKey: process.env.ML_INTERNAL_API_KEY || 'spprs-dev-internal-ml-key-2026',
   bcryptRounds: Math.max(10, Number(process.env.BCRYPT_ROUNDS || 10)),
   cookieSecure: String(process.env.COOKIE_SECURE || 'false') === 'true',
