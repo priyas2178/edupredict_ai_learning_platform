@@ -67,6 +67,9 @@ api.interceptors.response.use(
 
 export function extractErrorMessage(err, fallback = 'Something went wrong. Please try again.') {
   if (err?.response?.data?.error?.message) return err.response.data.error.message;
+  if (err?.response?.status === 405) {
+    return 'Backend API is not connected to this deployment (HTTP 405). Set VITE_API_BASE_URL in Vercel to your live Render backend URL (https://<your-api>.onrender.com/api/v1) and redeploy.';
+  }
   if (err?.code === 'ERR_NETWORK' || err?.message === 'Network Error') {
     return 'Cannot reach the server (port 5000). Please ensure the Express backend and MongoDB are running.';
   }
