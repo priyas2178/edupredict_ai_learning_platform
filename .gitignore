@@ -1,0 +1,18 @@
+node_modules/
+dist/
+build/
+.env
+*.local
+__pycache__/
+*.pyc
+.pytest_cache/
+ml/models/*.joblib
+ml/data/uploads/
+server/src/uploads/*
+!server/src/uploads/.gitkeep
+coverage/
+.DS_Store
+New folder/
+sivapriya.ts
+*.mhtml
+*.log

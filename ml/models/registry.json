@@ -1,0 +1,176 @@
+{
+  "active_version": "v1.1",
+  "models": [
+    {
+      "version": "v1.0",
+      "algorithm": "Linear Regression",
+      "algorithm_key": "linear_regression",
+      "artifact": "model_v1.0.joblib",
+      "data_source": "synthetic",
+      "n_rows": 6000,
+      "n_students": 600,
+      "train_rows": 4800,
+      "test_rows": 1200,
+      "seed": 42,
+      "cv_results": [
+        {
+          "key": "linear_regression",
+          "name": "Linear Regression",
+          "cv_mae": 3.943,
+          "cv_rmse": 5.291,
+          "cv_r2": 0.8755,
+          "cv_at_risk_recall": 0.7046
+        },
+        {
+          "key": "random_forest",
+          "name": "Random Forest",
+          "cv_mae": 4.088,
+          "cv_rmse": 5.421,
+          "cv_r2": 0.8694,
+          "cv_at_risk_recall": 0.6815
+        },
+        {
+          "key": "decision_tree",
+          "name": "Decision Tree",
+          "cv_mae": 4.762,
+          "cv_rmse": 6.192,
+          "cv_r2": 0.8297,
+          "cv_at_risk_recall": 0.6412
+        },
+        {
+          "key": "mean_baseline",
+          "name": "Mean Baseline",
+          "cv_mae": 12.179,
+          "cv_rmse": 15.072,
+          "cv_r2": -0.0045,
+          "cv_at_risk_recall": 0.0
+        }
+      ],
+      "test_metrics": {
+        "mae": 4.015,
+        "rmse": 5.28,
+        "r2": 0.8709,
+        "at_risk_recall": 0.7069
+      },
+      "interval_half_width": 6.1,
+      "trained_at": "2026-12-24T10:22:44.960966+00:00",
+      "status": "retired",
+      "dropped_sensitive_columns": [],
+      "disclaimer": "Metrics reflect synthetic development data and do not demonstrate real-world accuracy."
+    },
+    {
+      "version": "v1.1",
+      "algorithm": "Linear Regression",
+      "algorithm_key": "linear_regression",
+      "artifact": "model_v1.1.joblib",
+      "data_source": "synthetic",
+      "n_rows": 6000,
+      "n_students": 600,
+      "train_rows": 4800,
+      "test_rows": 1200,
+      "seed": 42,
+      "cv_results": [
+        {
+          "key": "linear_regression",
+          "name": "Linear Regression",
+          "cv_mae": 3.943,
+          "cv_rmse": 5.291,
+          "cv_r2": 0.8755,
+          "cv_at_risk_recall": 0.7046
+        },
+        {
+          "key": "random_forest",
+          "name": "Random Forest",
+          "cv_mae": 4.079,
+          "cv_rmse": 5.413,
+          "cv_r2": 0.8698,
+          "cv_at_risk_recall": 0.6778
+        },
+        {
+          "key": "decision_tree",
+          "name": "Decision Tree",
+          "cv_mae": 4.759,
+          "cv_rmse": 6.177,
+          "cv_r2": 0.8306,
+          "cv_at_risk_recall": 0.6149
+        },
+        {
+          "key": "mean_baseline",
+          "name": "Mean Baseline",
+          "cv_mae": 12.179,
+          "cv_rmse": 15.072,
+          "cv_r2": -0.0045,
+          "cv_at_risk_recall": 0.0
+        }
+      ],
+      "test_metrics": {
+        "mae": 4.015,
+        "rmse": 5.28,
+        "r2": 0.8709,
+        "at_risk_recall": 0.7069
+      },
+      "interval_half_width": 6.1,
+      "trained_at": "2026-12-29T12:56:20.275091+00:00",
+      "status": "active",
+      "dropped_sensitive_columns": [],
+      "disclaimer": "Metrics reflect synthetic development data and do not demonstrate real-world accuracy."
+    },
+    {
+      "version": "v1.2",
+      "algorithm": "Linear Regression",
+      "algorithm_key": "linear_regression",
+      "artifact": "model_v1.2.joblib",
+      "data_source": "synthetic",
+      "n_rows": 6000,
+      "n_students": 600,
+      "train_rows": 4800,
+      "test_rows": 1200,
+      "seed": 42,
+      "cv_results": [
+        {
+          "key": "linear_regression",
+          "name": "Linear Regression",
+          "cv_mae": 3.943,
+          "cv_rmse": 5.291,
+          "cv_r2": 0.8755,
+          "cv_at_risk_recall": 0.7046
+        },
+        {
+          "key": "random_forest",
+          "name": "Random Forest",
+          "cv_mae": 4.079,
+          "cv_rmse": 5.413,
+          "cv_r2": 0.8698,
+          "cv_at_risk_recall": 0.6778
+        },
+        {
+          "key": "decision_tree",
+          "name": "Decision Tree",
+          "cv_mae": 4.759,
+          "cv_rmse": 6.177,
+          "cv_r2": 0.8306,
+          "cv_at_risk_recall": 0.6149
+        },
+        {
+          "key": "mean_baseline",
+          "name": "Mean Baseline",
+          "cv_mae": 12.179,
+          "cv_rmse": 15.072,
+          "cv_r2": -0.0045,
+          "cv_at_risk_recall": 0.0
+        }
+      ],
+      "test_metrics": {
+        "mae": 4.015,
+        "rmse": 5.28,
+        "r2": 0.8709,
+        "at_risk_recall": 0.7069
+      },
+      "interval_half_width": 6.1,
+      "trained_at": "2026-12-29T12:56:33.530073+00:00",
+      "status": "candidate",
+      "dropped_sensitive_columns": [],
+      "disclaimer": "Metrics reflect synthetic development data and do not demonstrate real-world accuracy."
+    }
+  ]
+}
